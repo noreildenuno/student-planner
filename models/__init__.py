@@ -1,0 +1,1 @@
+"""Dataklassen voor Student Planner."""
