@@ -11,6 +11,7 @@ Student Planner is een terminalapplicatie waarmee je schoolvakken, projecten, ex
 - Dashboard, komende examens, openstaande en achterstallige taken bekijken.
 - CSV-export van vakken, projecten, examens, taken en algemeen overzicht.
 - Database met voorbeeldgegevens wordt bij de eerste start automatisch aangemaakt.
+- Er is ook een voorbeeld-databasebestand aanwezig in `data/example_database.db`.
 
 ## Installatie
 
@@ -35,7 +36,7 @@ Installeer de requirements:
 pip install -r requirements.txt
 ```
 
-Er zijn geen externe packages nodig. Kopieer `settings.example.json` naar `settings.json` en pas eventueel de paden aan. Dit lokale bestand wordt door Git genegeerd. Paden zijn relatief aan deze projectmap.
+Er zijn geen externe packages nodig. `requirements.txt` blijft leeg, omdat de app alleen Python-standaardbibliotheken gebruikt. Kopieer `settings.example.json` naar `settings.json` en pas eventueel de paden aan. Dit lokale bestand wordt door Git genegeerd. Paden zijn relatief aan deze projectmap.
 
 ```bash
 # Windows PowerShell
@@ -50,7 +51,7 @@ Start de applicatie:
 python main.py
 ```
 
-Zonder `settings.json` gebruikt de app dezelfde standaardinstellingen. De database wordt op de ingestelde `database_path` opgeslagen. Tabellen en voorbeeldgegevens worden automatisch klaargezet bij de eerste start. Maak je eigen databasebestand niet openbaar als het persoonlijke gegevens bevat.
+Zonder `settings.json` gebruikt de app dezelfde standaardinstellingen. De database wordt op de ingestelde `database_path` opgeslagen. Tabellen en voorbeeldgegevens worden automatisch klaargezet bij de eerste start. `data/example_database.db` is bedoeld om de voorbeeldgegevens vooraf te bekijken; de app gebruikt standaard `data/student_planner.db`. Maak je eigen databasebestand niet openbaar als het persoonlijke gegevens bevat.
 
 ## Rapporten exporteren
 

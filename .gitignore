@@ -5,4 +5,5 @@ venv/
 .env
 settings.json
 data/*.db
+!data/example_database.db
 exports/*.csv
