@@ -68,13 +68,34 @@ def subject_menu():
         print("\nVAKKEN: 1 bekijken  2 toevoegen  3 aanpassen  4 verwijderen  0 terug")
         choice = input("> ").strip()
         try:
-            if choice == "1": show(subject_service.all_subjects(), [("id", "ID"), ("name", "Naam"), ("description", "Beschrijving")])
-            elif choice == "2": subject_service.add_subject(ask("Naam: "), input("Beschrijving: "))
-            elif choice == "3": subject_service.update_subject(ask_number("ID: "), ask("Nieuwe naam: "), input("Beschrijving: "))
-            elif choice == "4": subject_service.delete_subject(ask_number("ID: "))
-            elif choice == "0": return
-            else: print("Kies 0, 1, 2, 3 of 4.")
-        except Exception as error: print("Actie mislukt:", error)
+            if choice == "1":
+                rows = subject_service.all_subjects()
+                show(rows, [("id", "ID"), ("name", "Naam"), ("description", "Beschrijving")])
+            elif choice == "2":
+                name = ask("Naam: ")
+                description = input("Beschrijving: ")
+                subject_service.add_subject(name, description)
+                print("Schoolvak toegevoegd.")
+            elif choice == "3":
+                rows = subject_service.all_subjects()
+                show(rows, [("id", "ID"), ("name", "Naam"), ("description", "Beschrijving")])
+                item_id = ask_number("ID van het aan te passen vak: ")
+                name = ask("Nieuwe naam: ")
+                description = input("Nieuwe beschrijving: ")
+                subject_service.update_subject(item_id, name, description)
+                print("Schoolvak aangepast.")
+            elif choice == "4":
+                rows = subject_service.all_subjects()
+                show(rows, [("id", "ID"), ("name", "Naam")])
+                item_id = ask_number("ID van het te verwijderen vak: ")
+                subject_service.delete_subject(item_id)
+                print("Schoolvak verwijderd.")
+            elif choice == "0":
+                return
+            else:
+                print("Kies 0, 1, 2, 3 of 4.")
+        except Exception as error:
+            print("Actie mislukt:", error)
 
 
 def project_menu():
