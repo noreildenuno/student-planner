@@ -78,4 +78,13 @@ student_planner/
 
 ## Git
 
-Gebruik meerdere commits met duidelijke berichten terwijl je zelf verder ontwikkelt, bijvoorbeeld `Voeg databasemodellen toe` en `Voeg CSV-export toe`. De database, lokale instellingen, exports en virtuele omgeving staan in `.gitignore`. Maak zelf een GitHub-repository en push de commits met je eigen GitHub-account.
+De repository staat op GitHub: https://github.com/noreildenuno/student-planner
+
+Download het project met:
+
+```bash
+git clone https://github.com/noreildenuno/student-planner.git
+cd student-planner
+```
+
+De ontwikkelstappen zijn in aparte commits bijgehouden. De database met voorbeeldgegevens staat in de repository. Lokale instellingen, exports, de virtuele omgeving en de persoonlijke database worden door `.gitignore` uitgesloten.
