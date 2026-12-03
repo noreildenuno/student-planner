@@ -7,6 +7,7 @@ from services import exam_service as exam_service
 from services import task_service as task_service
 from reports.export import export_report
 from models.subject import Subject
+from models.project import Project
 
 
 def ask(question):
@@ -110,8 +111,15 @@ def project_menu():
             if choice == "1": show(project_service.all_projects(), [("id", "ID"), ("title", "Titel"), ("subject", "Vak"), ("deadline", "Deadline"), ("status", "Status"), ("difficulty", "Moeilijkheid")])
             elif choice in ("2", "3"):
                 values = (choose_subject(), ask("Titel: "), input("Beschrijving: "), ask_date("Deadline (JJJJ-MM-DD): "), ask_choice("Status: ", ["Niet begonnen", "Bezig", "Afgewerkt"]), ask_choice("Moeilijkheid: ", ["Makkelijk", "Gemiddeld", "Moeilijk"]))
-                if choice == "2": project_service.add_project(values)
-                else: project_service.update_project(ask_number("Project-ID: "), values)
+                if choice == "2":
+                    project = Project(None, *values)
+                    project_service.add_project(project)
+                    print("Project toegevoegd.")
+                else:
+                    item_id = ask_number("Project-ID: ")
+                    project = Project(item_id, *values)
+                    project_service.update_project(project)
+                    print("Project aangepast.")
             elif choice == "4": project_service.delete_project(ask_number("Project-ID: "))
             elif choice == "0": return
             else: print("Ongeldige keuze.")
