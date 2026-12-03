@@ -1,13 +1,11 @@
 """Een project of opdracht."""
-from dataclasses import dataclass
-
-
-@dataclass
 class Project:
-    id: int | None
-    subject_id: int
-    title: str
-    description: str
-    deadline: str
-    status: str = "Niet begonnen"
-    difficulty: str = "Gemiddeld"
+    def __init__(self, item_id, subject_id, title, description, deadline,
+                 status="Niet begonnen", difficulty="Gemiddeld"):
+        self.id = item_id
+        self.subject_id = subject_id
+        self.title = title
+        self.description = description
+        self.deadline = deadline
+        self.status = status
+        self.difficulty = difficulty

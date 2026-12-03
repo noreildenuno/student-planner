@@ -1,9 +1,6 @@
 """Een schoolvak met een naam en beschrijving."""
-from dataclasses import dataclass
-
-
-@dataclass
 class Subject:
-    id: int | None
-    name: str
-    description: str = ""
+    def __init__(self, item_id, name, description=""):
+        self.id = item_id
+        self.name = name
+        self.description = description
