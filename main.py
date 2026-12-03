@@ -219,7 +219,7 @@ def main():
             elif choice == "5": task_menu()
             elif choice == "6": deadlines()
             elif choice == "7":
-                report = ask_choice("Welk rapport? ", ["projecten", "examens", "openstaande taken", "algemeen overzicht"])
+                report = ask_choice("Welk rapport? ", ["vakken", "projecten", "examens", "openstaande taken", "algemeen overzicht"])
                 print("Opgeslagen:", export_report(report, ask("Bestandsnaam: ")))
             elif choice == "0":
                 print("Tot ziens!"); break

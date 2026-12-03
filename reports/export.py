@@ -6,6 +6,7 @@ from database.database import BASE_DIR, database_connection, load_settings
 
 def export_report(report, filename):
     options = {
+        "vakken": ("SELECT name,description FROM subjects ORDER BY name", ["Naam", "Beschrijving"]),
         "projecten": ("SELECT p.title,s.name,p.description,p.deadline,p.status,p.difficulty FROM projects p JOIN subjects s ON p.subject_id=s.id ORDER BY p.deadline", ["Titel", "Vak", "Beschrijving", "Deadline", "Status", "Moeilijkheid"]),
         "examens": ("SELECT e.title,s.name,e.exam_date,e.exam_time,e.material,e.studied FROM exams e JOIN subjects s ON e.subject_id=s.id ORDER BY e.exam_date", ["Titel", "Vak", "Datum", "Uur", "Leerstof", "Gestudeerd"]),
         "openstaande taken": ("SELECT title,description,deadline,priority FROM tasks WHERE completed=0 ORDER BY deadline", ["Titel", "Beschrijving", "Deadline", "Prioriteit"]),
