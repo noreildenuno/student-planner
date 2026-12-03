@@ -7,14 +7,20 @@ def all_subjects():
         return db.execute("SELECT * FROM subjects ORDER BY name").fetchall()
 
 
-def add_subject(name, description):
+def add_subject(subject):
     with database_connection() as db:
-        db.execute("INSERT INTO subjects(name, description) VALUES (?, ?)", (name, description))
+        db.execute(
+            "INSERT INTO subjects(name, description) VALUES (?, ?)",
+            (subject.name, subject.description),
+        )
 
 
-def update_subject(item_id, name, description):
+def update_subject(subject):
     with database_connection() as db:
-        db.execute("UPDATE subjects SET name=?, description=? WHERE id=?", (name, description, item_id))
+        db.execute(
+            "UPDATE subjects SET name=?, description=? WHERE id=?",
+            (subject.name, subject.description, subject.id),
+        )
 
 
 def delete_subject(item_id):

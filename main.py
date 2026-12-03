@@ -6,6 +6,7 @@ from services import project_service as project_service
 from services import exam_service as exam_service
 from services import task_service as task_service
 from reports.export import export_report
+from models.subject import Subject
 
 
 def ask(question):
@@ -74,7 +75,9 @@ def subject_menu():
             elif choice == "2":
                 name = ask("Naam: ")
                 description = input("Beschrijving: ")
-                subject_service.add_subject(name, description)
+                # Maak een Subject-object en sla de gegevens daarvan op.
+                new_subject = Subject(None, name, description)
+                subject_service.add_subject(new_subject)
                 print("Schoolvak toegevoegd.")
             elif choice == "3":
                 rows = subject_service.all_subjects()
@@ -82,7 +85,8 @@ def subject_menu():
                 item_id = ask_number("ID van het aan te passen vak: ")
                 name = ask("Nieuwe naam: ")
                 description = input("Nieuwe beschrijving: ")
-                subject_service.update_subject(item_id, name, description)
+                changed_subject = Subject(item_id, name, description)
+                subject_service.update_subject(changed_subject)
                 print("Schoolvak aangepast.")
             elif choice == "4":
                 rows = subject_service.all_subjects()
