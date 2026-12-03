@@ -1,6 +1,7 @@
 """Maakt de SQLite-database en tabellen klaar."""
 import json
 import sqlite3
+from contextlib import contextmanager
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -47,9 +48,23 @@ def connect():
     return connection
 
 
+@contextmanager
+def database_connection():
+    """Open een verbinding en sluit die altijd na gebruik."""
+    connection = connect()
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+
 def initialize_database():
     """Maak tabellen en voeg alleen bij een lege database voorbeelddata toe."""
-    with connect() as db:
+    with database_connection() as db:
         db.executescript("""
             CREATE TABLE IF NOT EXISTS subjects (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,

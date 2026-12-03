@@ -1,7 +1,7 @@
 """Exporteert rapporten als CSV, dat Excel kan openen."""
 import csv
 from pathlib import Path
-from database.database import BASE_DIR, connect, load_settings
+from database.database import BASE_DIR, database_connection, load_settings
 
 
 def export_report(report, filename):
@@ -21,7 +21,7 @@ def export_report(report, filename):
         path = path.with_suffix(".csv")
     if not path.is_absolute():
         path = folder / path
-    with connect() as db, path.open("w", newline="", encoding="utf-8-sig") as file:
+    with database_connection() as db, path.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file, delimiter=";")
         writer.writerow(headers)
         writer.writerows(db.execute(query).fetchall())

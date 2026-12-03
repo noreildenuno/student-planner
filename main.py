@@ -1,6 +1,6 @@
 """Student Planner: eenvoudige terminalapp met menu's en SQLite."""
 from datetime import date
-from database.database import initialize_database, connect
+from database.database import initialize_database, database_connection
 from services import subject_service as subject_service
 from services import project_service as project_service
 from services import exam_service as exam_service
@@ -51,7 +51,7 @@ def choose_subject():
 
 
 def dashboard():
-    with connect() as db:
+    with database_connection() as db:
         active = db.execute("SELECT COUNT(*) FROM projects WHERE status!='Afgewerkt'").fetchone()[0]
         exams = db.execute("SELECT COUNT(*) FROM exams WHERE exam_date>=?", (date.today().isoformat(),)).fetchone()[0]
         open_tasks = db.execute("SELECT COUNT(*) FROM tasks WHERE completed=0").fetchone()[0]
@@ -146,7 +146,7 @@ def task_menu():
 
 def deadlines():
     today = date.today().isoformat()
-    with connect() as db:
+    with database_connection() as db:
         print("Achterstallige taken:")
         show(db.execute("SELECT title,deadline,priority FROM tasks WHERE completed=0 AND deadline<? ORDER BY deadline", (today,)).fetchall(), [("title", "Taak"), ("deadline", "Deadline"), ("priority", "Prioriteit")])
         print("Komende taken:")
