@@ -9,6 +9,7 @@ from reports.export import export_report
 from models.subject import Subject
 from models.project import Project
 from models.exam import Exam
+from models.task import Task
 
 
 def ask(question):
@@ -176,8 +177,17 @@ def task_menu():
                     if not any(row["id"] == project_id for row in available_projects):
                         raise ValueError("Dit project bestaat niet.")
                     values = (*values[:4], None, project_id)
-                if choice == "2": task_service.add_task(values)
-                else: task_service.update_task(ask_number("Taak-ID: "), values)
+                if choice == "2":
+                    task = Task(None, values[0], values[1], values[2],
+                                values[3], False, values[4], values[5])
+                    task_service.add_task(task)
+                    print("Taak toegevoegd.")
+                else:
+                    item_id = ask_number("Taak-ID: ")
+                    task = Task(item_id, values[0], values[1], values[2],
+                                values[3], False, values[4], values[5])
+                    task_service.update_task(task)
+                    print("Taak aangepast.")
             elif choice == "4": task_service.delete_task(ask_number("Taak-ID: "))
             elif choice == "5": task_service.set_completed(ask_number("Taak-ID: "), True)
             elif choice == "0": return
