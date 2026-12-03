@@ -145,11 +145,14 @@ def task_menu():
 
 
 def deadlines():
+    today = date.today().isoformat()
     with connect() as db:
-        print("Openstaande en achterstallige taken:")
-        show(db.execute("SELECT title,deadline,priority FROM tasks WHERE completed=0 ORDER BY deadline").fetchall(), [("title", "Taak"), ("deadline", "Deadline"), ("priority", "Prioriteit")])
-        print("Projecten op deadline:")
-        show(project_service.all_projects(), [("title", "Project"), ("deadline", "Deadline"), ("status", "Status")])
+        print("Achterstallige taken:")
+        show(db.execute("SELECT title,deadline,priority FROM tasks WHERE completed=0 AND deadline<? ORDER BY deadline", (today,)).fetchall(), [("title", "Taak"), ("deadline", "Deadline"), ("priority", "Prioriteit")])
+        print("Komende taken:")
+        show(db.execute("SELECT title,deadline,priority FROM tasks WHERE completed=0 AND deadline>=? ORDER BY deadline", (today,)).fetchall(), [("title", "Taak"), ("deadline", "Deadline"), ("priority", "Prioriteit")])
+        print("Actieve projecten op deadline:")
+        show(db.execute("SELECT title,deadline,status FROM projects WHERE status!='Afgewerkt' ORDER BY deadline").fetchall(), [("title", "Project"), ("deadline", "Deadline"), ("status", "Status")])
 
 
 def main():
