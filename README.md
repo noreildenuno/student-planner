@@ -53,6 +53,8 @@ python main.py
 
 Zonder `settings.json` gebruikt de app dezelfde standaardinstellingen. De database wordt op de ingestelde `database_path` opgeslagen. Tabellen en voorbeeldgegevens worden automatisch klaargezet bij de eerste start. `data/example_database.db` is bedoeld om de voorbeeldgegevens vooraf te bekijken; de app gebruikt standaard `data/student_planner.db`. Maak je eigen databasebestand niet openbaar als het persoonlijke gegevens bevat.
 
+Het JSON-instellingenbestand is gewone tekst met twee sleutel-waardeparen. `database_path` bepaalt waar SQLite de gegevens bewaart; `export_folder` bepaalt waar CSV-bestanden terechtkomen. Je kunt deze waarden aanpassen zonder Python-code te wijzigen.
+
 ## Rapporten exporteren
 
 Kies in het hoofdmenu **7. Rapport exporteren**, selecteer een rapport en geef een bestandsnaam op. CSV-bestanden komen in de ingestelde exportmap (`exports` standaard) en openen in Excel.

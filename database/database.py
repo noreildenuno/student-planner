@@ -8,19 +8,33 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def load_settings():
-    """Lees instellingen; gebruik voorbeeldwaarden als settings.json ontbreekt."""
+    """Lees het JSON-bestand of geef de standaardinstellingen terug."""
     settings_file = BASE_DIR / "settings.json"
     if settings_file.exists():
         try:
-            return json.loads(settings_file.read_text(encoding="utf-8"))
+            # JSON is gewone tekst met instellingen. json.load maakt er
+            # een Python-dictionary van die we met een sleutel kunnen lezen.
+            with open(settings_file, "r", encoding="utf-8") as file:
+                settings = json.load(file)
+            return settings
         except (json.JSONDecodeError, OSError) as error:
             print(f"Instellingen konden niet gelezen worden: {error}. Standaardwaarden worden gebruikt.")
-    return {"database_path": "data/student_planner.db", "export_folder": "exports"}
+    # Deze dictionary wordt gebruikt als settings.json ontbreekt of fout is.
+    default_settings = {
+        "database_path": "data/student_planner.db",
+        "export_folder": "exports"
+    }
+    return default_settings
 
 
 def database_path():
-    path = Path(load_settings().get("database_path", "data/student_planner.db"))
-    return path if path.is_absolute() else BASE_DIR / path
+    settings = load_settings()
+    # Haal het databasepad uit de instellingen.
+    path = Path(settings.get("database_path", "data/student_planner.db"))
+    # Een relatief pad begint in de projectmap; een absoluut pad blijft gelijk.
+    if path.is_absolute():
+        return path
+    return BASE_DIR / path
 
 
 def connect():
