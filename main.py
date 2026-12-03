@@ -8,6 +8,7 @@ from services import task_service as task_service
 from reports.export import export_report
 from models.subject import Subject
 from models.project import Project
+from models.exam import Exam
 
 
 def ask(question):
@@ -143,8 +144,15 @@ def exam_menu():
             elif choice in ("2", "3"):
                 studied = ask_choice("Gestudeerd? ja/nee: ", ["ja", "nee"]) == "ja"
                 values = (choose_subject(), ask("Titel: "), ask_date("Datum (JJJJ-MM-DD): "), input("Uur (optioneel): "), input("Leerstof: "), int(studied))
-                if choice == "2": exam_service.add_exam(values)
-                else: exam_service.update_exam(ask_number("Examen-ID: "), values)
+                if choice == "2":
+                    exam = Exam(None, *values)
+                    exam_service.add_exam(exam)
+                    print("Examen toegevoegd.")
+                else:
+                    item_id = ask_number("Examen-ID: ")
+                    exam = Exam(item_id, *values)
+                    exam_service.update_exam(exam)
+                    print("Examen aangepast.")
             elif choice == "4": exam_service.delete_exam(ask_number("Examen-ID: "))
             elif choice == "0": return
             else: print("Ongeldige keuze.")
