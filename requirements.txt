@@ -1,1 +1,0 @@
-# Geen externe packages nodig. De applicatie gebruikt alleen de Python-standaardbibliotheek.
