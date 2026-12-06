@@ -53,6 +53,17 @@ python main.py
 
 Zonder `settings.json` gebruikt de app dezelfde standaardinstellingen. De database wordt op de ingestelde `database_path` opgeslagen. Tabellen en voorbeeldgegevens worden automatisch klaargezet bij de eerste start. `data/example_database.db` is bedoeld om de voorbeeldgegevens vooraf te bekijken; de app gebruikt standaard `data/student_planner.db`. Maak je eigen databasebestand niet openbaar als het persoonlijke gegevens bevat.
 
+Je kunt de meegeleverde voorbeelddatabase als startdatabase gebruiken door die vóór de eerste start naar de standaardlocatie te kopiëren:
+
+```bash
+# Windows PowerShell
+Copy-Item data/example_database.db data/student_planner.db
+# macOS/Linux
+cp data/example_database.db data/student_planner.db
+```
+
+De app gebruikt dan de gekopieerde database. Laat je deze stap weg, dan maakt de app zelf `data/student_planner.db` met voorbeeldgegevens aan. `settings.json` hoort in de hoofdmap van het project; het `database_path`-pad is relatief aan die map.
+
 Het JSON-instellingenbestand is gewone tekst met twee sleutel-waardeparen. `database_path` bepaalt waar SQLite de gegevens bewaart; `export_folder` bepaalt waar CSV-bestanden terechtkomen. Je kunt deze waarden aanpassen zonder Python-code te wijzigen.
 
 ## Rapporten exporteren
